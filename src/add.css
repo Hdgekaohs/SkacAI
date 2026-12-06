@@ -1,0 +1,68 @@
+
+/* ---- additions: dark mode (same idea at night), settings, number check, AI progress ---- */
+html.dark{
+  --page:#121813; --strip:#1d2820; --mid:#5f7a60; --deep:#b4cdb3; --sage:#3d4f40;
+  --mint:#46624a; --pale:#2f4234; --mist:#2a382d; --glow:#1f2b22;
+  --ink:#bcd4bb; --text:#e4ede4; --clay:#c4634c; --amber:#b5861f;
+  --btn:#3f5a43; --btnh:#4e6c52; --doodle:#ffffff26; --ok:#5f7a60; color-scheme:dark;
+}
+html{color-scheme:light}
+html.dark body{background:var(--page)}
+html.dark .drawer .scrim,html.dark .modal{background:#000a}
+html.dark input[type=text],html.dark input[type=tel],html.dark input[type=password],html.dark textarea{background:#162019}
+html.dark .logo-b svg{filter:drop-shadow(2px 2px 0 #0008)}
+body.huge{--k:1.4}
+input[type=password]{width:100%;box-sizing:border-box;font:inherit;padding:14px;border:2px solid var(--ink);border-radius:2px;background:var(--glow);color:var(--text)}
+::placeholder{color:var(--text);opacity:.55}
+.topbar .grp{display:flex;gap:10px}
+.bbtn svg{width:30px;height:30px}
+.tile.widet{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;gap:14px;padding:16px;justify-content:flex-start;text-align:left}
+.tile.widet svg.ic{width:56px;flex-shrink:0}
+.tile.widet span{display:flex;flex-direction:column;position:relative}
+
+/* settings */
+.set{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:2px solid var(--ink);background:var(--glow)}
+.set h3{margin:0;font-weight:900;color:var(--deep);font-size:calc(19px*var(--k))}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:56px;font-size:.88em;overflow-wrap:anywhere;padding:8px 6px;font-family:inherit;font-weight:700;background:var(--strip);color:var(--deep);border:2px solid var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15}
+.seg button svg{width:26px;height:26px}
+.seg button[aria-pressed="true"]{background:var(--btn);color:#fff}
+.small-note{font-size:.85em;color:var(--deep)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:2px solid var(--ink);background:var(--strip)}
+.list li b{font-variant-numeric:tabular-nums}
+.x{min-width:48px;min-height:48px;font:inherit;font-weight:900;font-size:20px;background:transparent;color:var(--deep);border:2px solid var(--ink);cursor:pointer}
+.pill{display:inline-block;padding:3px 10px;border:2px solid var(--ink);font-weight:900;font-size:.85em}
+.pill.on{background:var(--btn);color:#fff}
+
+/* AI progress */
+.busy{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px dashed var(--ink);background:var(--glow);font-weight:700;color:var(--deep)}
+.busy i{width:28px;height:28px;flex-shrink:0;background:var(--mid);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.busy i{animation:none}}
+.bar{height:10px;border:2px solid var(--ink);background:var(--strip)}
+.bar span{display:block;height:100%;background:var(--mid);width:0}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.frames img{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--ink)}
+.prev{display:flex;flex-direction:column;gap:8px;align-items:center}
+.prev img,.prev video{max-width:100%;max-height:240px;border:2px solid var(--ink)}
+.src{font-size:.8em;color:var(--deep);font-weight:700}
+.why h4{margin:4px 0 0;color:var(--deep);font-size:1em}
+.numres{display:flex;flex-direction:column;gap:8px}
+.numres .phone{font-size:1.5em}
+.warn{padding:12px 14px;border:2px solid var(--clay);background:var(--glow);font-weight:700}
+.warn b{color:var(--clay)}
+html.dark .warn b{color:#f0a08c}
+.dir h4{margin:10px 0 6px;color:var(--deep)}
+.dir li{flex-wrap:wrap}
+.dir li span{flex:1 1 60%}
+.dir li b{white-space:nowrap}
+a.call{color:inherit}
+.close-x{align-self:flex-end}
+.speak{display:flex;align-items:center;justify-content:center;gap:10px}
+.speak>span>svg{width:28px;height:28px;vertical-align:middle}
+.row2{display:flex;flex-wrap:wrap;gap:10px}
+.row2>*{flex:1 1 140px}
+select{width:100%;box-sizing:border-box;font:inherit;min-height:52px;padding:10px 12px;border:2px solid var(--ink);border-radius:2px;background:var(--glow);color:var(--text)}
+html.dark select{background:#162019}
+.modal .box{padding:34px 30px 30px;max-width:340px}.modal .box p{overflow-wrap:anywhere}

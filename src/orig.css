@@ -1,0 +1,154 @@
+/* Layout: a pale sage strip runs down the middle with white doodles; spiky bursts and fat stars overlap its edges (her design). Single light look by choice. */
+:root{
+  --page:#ffffff; --strip:#dde7de; --mid:#849783; --deep:#637464; --sage:#9fb0a0;
+  --mint:#b2ccb1; --pale:#c4d5c5; --mist:#d1dbd2; --glow:#f3faf3;
+  --ink:#637464; --text:#3c4d3f; --clay:#b4553f; --amber:#c3922c;
+  --hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --k:1; color-scheme:light; --btn:#637464; --btnh:#849783; --doodle:#ffffff; --ok:#849783; --line:#637464;
+}
+html,body{height:100%}
+body{background:var(--page);color:var(--text);font-family:var(--body);font-size:calc(17px*var(--k));line-height:1.45;overflow-x:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body.big{--k:1.2}
+.app{position:relative;max-width:440px;margin:0 auto;padding-block:0 48px;min-height:100%}
+.app::before{content:"";position:absolute;inset:14px 9% 0 13%;background:var(--strip);z-index:0}
+#doodles{position:absolute;left:13%;top:14px;width:78%;height:calc(100% - 14px);z-index:0;pointer-events:none;overflow:hidden}
+.screen{position:relative;z-index:1;display:flex;flex-direction:column;gap:22px;padding-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0}
+
+/* layered shapes */
+.scene{position:relative}
+.lay{position:absolute;pointer-events:none}
+.on{position:relative;z-index:2}
+
+/* her headers: thin hand lettering + scratchy double underline */
+.hd{position:relative;align-self:center;text-align:center;padding:6px 10px 18px}
+.hd h2,.hd h1{font-family:var(--hand);font-weight:700;color:var(--ink);font-size:calc(42px*var(--k));line-height:.95;margin:0;transform:rotate(-2deg);text-wrap:balance}
+.hd svg.ul{position:absolute;left:-4%;right:-4%;bottom:0;width:108%;height:18px}
+.ul path{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* fat stars with text */
+.star{position:relative;container-type:inline-size;aspect-ratio:1;width:min(100%,380px)}
+.star .lay{inset:0}
+.star .txt{position:absolute;inset:26% 25% 24% 25%;display:flex;flex-direction:column;justify-content:center;gap:6px;z-index:2}
+.star h3{margin:0;font-weight:900;color:var(--deep);font-size:calc(5.2cqw*var(--k));line-height:1.1}
+.star h3 svg{display:block;width:100%;height:auto}
+.star h3 svg.w-arai{width:72%}
+.hd svg.w-kaip{display:block;width:min(300px,78vw);height:auto}
+.imgbtn{background:none;border:0;padding:4px;cursor:pointer;align-self:center;width:min(300px,82%)}
+.imgbtn svg{display:block;width:100%;height:auto}
+.imgbtn:active{transform:scale(.97)}
+.labas{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.labas svg{height:calc(40px*var(--k));width:auto;margin-bottom:2px}
+svg use{fill:var(--ink)}
+.hd svg.hw{display:block;height:calc(58px*var(--k));width:auto;max-width:78vw;margin-inline:auto}
+.scrawl>span>svg.bw{display:block;height:calc(30px*var(--k));width:auto;max-width:100%}
+.scrawl.small>span>svg.bw{height:calc(24px*var(--k))}
+.drawer .scrawl>span>svg.bw{margin-inline:auto;height:40px}
+.modal h2 svg.nw{display:block;width:min(220px,70vw);height:auto;margin-inline:auto}
+.verdict svg.vw{display:block;width:min(190px,50vw);height:auto}
+.verdict svg.vw use{fill:#fff}
+.star p{font-size:calc(4.1cqw*var(--k));line-height:1.3;color:var(--text)}
+
+/* scrawled outline button, like her REGISTRUOK box */
+.scrawl{position:relative;font:inherit;cursor:pointer;background:transparent;border:0;color:var(--ink);padding:16px 26px;min-height:58px;
+  font-family:var(--hand);font-weight:700;font-size:calc(30px*var(--k));letter-spacing:.12em;text-transform:uppercase;align-self:center;line-height:1}
+.scrawl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.scrawl>svg polygon{fill:var(--glow);stroke:var(--ink);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.scrawl>span{position:relative}
+.scrawl:hover>svg polygon,.scrawl:focus-visible>svg polygon{fill:var(--mist)}
+.scrawl:active{transform:scale(.97)}
+.scrawl.small{font-size:calc(22px*var(--k));padding:12px 18px;min-height:48px}
+.wide{align-self:stretch}
+:focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+
+/* bursty icon buttons */
+.bbtn{position:relative;min-width:60px;height:60px;padding:0 12px;border:2.5px solid var(--ink);border-radius:8px;background:var(--btn);cursor:pointer;font:inherit;font-weight:900;font-size:calc(24px*var(--k));color:#fff;display:grid;place-items:center}
+.bbtn:hover{background:var(--btnh)}
+.bbtn .lay{inset:0}
+.bbtn span{position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-weight:700;color:var(--deep)}
+input[type=text],input[type=tel],textarea{width:100%;box-sizing:border-box;font:inherit;padding:14px;border:2px solid var(--ink);border-radius:2px;background:var(--glow);color:var(--text)}
+textarea{min-height:140px;resize:vertical}
+.hint{font-size:.82em;color:var(--deep)}
+.check{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--deep)}
+.check input{width:26px;height:26px;accent-color:var(--deep)}
+.panel{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;padding:0 6%}
+
+/* home tiles = little 8-point stars */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 4%}
+.tile{position:relative;aspect-ratio:1;border:3px solid var(--mid);border-radius:12px;background:var(--glow);cursor:pointer;font:inherit;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
+.tile .lay{inset:0}
+.tile svg.ic{position:relative;width:34%;height:auto}
+.tile b{position:relative;font-weight:900;font-size:calc(20px*var(--k))}
+.tile small{position:relative;font-size:calc(14px*var(--k));color:var(--text)}
+.tile:hover,.tile:focus-visible{background:var(--mist);border-color:var(--deep)}
+
+.greet{display:flex;align-items:center;gap:10px}
+.greet .hand{font-family:var(--hand);font-weight:700;color:var(--ink);font-size:calc(36px*var(--k));line-height:1}
+.logo-b{position:relative;width:112px;height:112px;flex-shrink:0;display:grid;place-items:center}
+.logo-b .lay{inset:0}
+.logo-b svg{position:relative;width:92%;filter:drop-shadow(2px 2px 0 var(--deep))}
+
+.tip{position:relative;padding:16px 18px;border:2px solid var(--ink);background:var(--glow);transform:rotate(-1deg);margin-inline:4%}
+.tip b{color:var(--deep)}
+
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.steps li{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center}
+.num{position:relative;width:58px;height:58px;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:30px;color:#fff}
+.num .lay{inset:0}
+.num span{position:relative}
+.steps b{display:block;color:var(--deep)}
+
+.samples{display:flex;flex-wrap:wrap;gap:10px}
+.samples .scrawl{font-family:var(--body);font-weight:700;letter-spacing:0;text-transform:none;font-size:calc(14px*var(--k));padding:10px 14px;min-height:44px}
+
+/* verdict */
+.verdict{position:relative;height:200px;display:grid;place-items:center}
+.verdict .lay{inset:0}
+.verdict strong{position:relative;font-family:var(--hand);font-weight:700;font-size:calc(50px*var(--k));color:#fff;transform:rotate(-4deg);text-align:center;line-height:.9}
+.why{padding:16px 18px;border:2px solid var(--ink);background:var(--glow);display:flex;flex-direction:column;gap:10px}
+.why ul{margin:0;padding-left:1.1em}
+.why .lead{font-weight:900;color:var(--deep)}
+.helper{display:flex;flex-direction:column;gap:6px}
+.phone{font-size:1.35em;font-weight:900;font-variant-numeric:tabular-nums;user-select:all;color:var(--deep)}
+
+.qs{display:flex;flex-direction:column;gap:10px}
+.q{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border:2px solid var(--ink);background:var(--glow)}
+.q span{min-width:0}
+.yn{display:flex;gap:6px;flex-shrink:0}
+.yn button{min-height:48px;padding:0 12px;font:inherit;font-weight:700;background:var(--strip);color:var(--deep);border:2px solid var(--ink);cursor:pointer}
+.yn button[aria-pressed="true"]{background:var(--deep);color:var(--glow)}
+
+.drop{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;padding:22px;border:2.5px dashed var(--ink);background:var(--glow);cursor:pointer;color:var(--deep);font-weight:700}
+.drop svg{width:44px}
+.drop img,.drop video{max-width:100%;max-height:220px}
+.note{font-size:.85em;color:var(--deep)}
+
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.rules li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-weight:700}
+.rules li i{width:26px;height:26px;margin-top:1px;background:var(--mid)}
+
+.drawer{position:fixed;inset:0;z-index:20;display:flex}
+.drawer .scrim{flex:1;background:#3c4d3f88}
+.drawer nav{order:-1;width:min(300px,84vw);background:var(--strip);border-right:3px solid var(--ink);display:flex;flex-direction:column;gap:12px;
+  padding:calc(18px + env(safe-area-inset-top,0px)) 18px 20px max(18px,env(safe-area-inset-left,0px));overflow-y:auto}
+.drawer .scrawl{align-self:stretch;font-size:26px}
+.modal{position:fixed;inset:0;z-index:30;background:#3c4d3f99;display:grid;place-items:center;padding:16px}
+.modal .box{position:relative;max-width:330px;padding:28px 24px;display:flex;flex-direction:column;gap:14px}
+.modal .box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.modal .box>svg polygon{fill:var(--glow);stroke:var(--ink);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.modal .box>*:not(svg){position:relative}
+.modal h2{font-family:var(--hand);font-weight:700;font-size:40px;color:var(--ink);margin:0;line-height:1}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.foot{text-align:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--deep)}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.wobble{animation:wob 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.wobble{animation:none}}
