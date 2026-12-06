@@ -338,11 +338,23 @@ const tips=['Bankas niekada neprašo PIN, slaptažodžio ar Smart-ID kodo.','Nes
 const samples=[{label:'Banko SMS',text:'Jūsų banko sąskaita užblokuota! Skubiai patvirtinkite tapatybę per 24 val: https://bank-lt-saugu.xyz'},
   {label:'„Mama, čia aš“',text:'Mama, pamečiau telefoną, čia mano naujas numeris +370 612 34567. Gal gali skubiai pervesti 300 €? Paaiškinsiu vėliau.'},
   {label:'Draugės žinutė',text:'Labas, rytoj 15 val. susitinkam prie bibliotekos. Nepamiršk akinių :)'}];
-const rules=[[/pin\b|slaptažod|smart-?id|kodą|kodas|patvirtinimo kod/i,3,'Prašo slaptų kodų ar slaptažodžio'],[/skub|nedelsiant|per 24|tuoj pat|šiandien pat|paskutin/i,2,'Tave skubina'],
-  [/užblokuot|sustabdyt|įtartin\w* operacij|patvirtin\w* tapatyb/i,2,'Gąsdina užblokuota sąskaita'],[/laimėj|prizas|prizą|dovan|loterij/i,2,'Žada prizą ar dovaną'],
-  [/https?:\/\/|www\.|bit\.ly|\.xyz|\.top|paspausk|spauskite/i,2,'Yra nuoroda – geriau nespausk'],[/pervesk|pervesti|sumokė|apmokė|mokest|muit|€|eur\b/i,1,'Prašo pinigų'],
-  [/mama|mamyt|tėti|močiut|seneli|naujas numeris|pamečiau telefon/i,2,'Apsimeta artimuoju'],[/policij|banko darbuotoj|teism|antstol|vmi|sodr/i,1,'Apsimeta įstaiga'],
-  [/kurjer|siunt|dpd|omniva|lp express/i,1,'Siuntinio istorija – dažna apgaulė'],[/kripto|bitcoin|investic|uždirbk|garantuot\w* peln/i,2,'Žada greitą uždarbį']];
+/* Rules run on folded text: lower case, no Lithuanian accents (š→s, ė→e…), so „sukciai“ = „sukčiai“. LT + EN + RU. */
+const fold=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const rules=[
+  [/\bpin\b|slaptazod|smart-?id|\bkod(a|as|u|o|ai)\b|patvirtinimo kod|password|passcode|verification code|one.?time code|\bcvv\b|kortel\w* (numer|duomen)|card (number|details)|парол|код подтвержд/,3,'Prašo slaptų kodų, slaptažodžio ar kortelės duomenų'],
+  [/parsisius|atsisius|\bidiek|instaliuo|download|install|\.apk\b|anydesk|teamviewer|quicksupport|скача|установ/,3,'Ragina ką nors atsisiųsti ar įdiegti – tai gali būti virusas ar programa telefonui valdyti'],
+  [/skub|nedelsiant|per 24|tuoj pat|siandien pat|paskutin|urgent|immediately|asap|last chance|limited time|act now|right now|tik siandien|срочно|немедленно/,2,'Tave skubina'],
+  [/uzblokuot|sustabdyt|itartin\w* operacij|patvirtin\w* tapatyb|blocked|suspended|locked|verify your|заблокир/,2,'Gąsdina užblokuota sąskaita'],
+  [/laimej|priz|dovan|loterij|nemokam|\bwin\b|winner|\bwon\b|free gift|lottery|giveaway|выигр|подар/,2,'Žada prizą ar dovaną'],
+  [/https?:\/\/|www\.|bit\.ly|\.xyz|\.top|\.click|\.icu|paspausk|spausk|nuorod|click|tap here|\blink\b|ссылк|перейд/,2,'Yra nuoroda ar raginimas spausti – geriau nespausk'],
+  [/kripto|bitcoin|crypto|investic|investuo|invest|uzdirb|garantuot\w* peln|pelning|\bpeln|akcij\w* (pirk|invest|kain)|pirk\w* akcij|stock|shares|profit|earn|инвест|крипт|заработ/,3,'Žada greitą uždarbį ar investicijas'],
+  [/naujas numeris|nauju numeriu|pameciau telefon|sudauziau telefon|its me|hi mum|new number|это я|новый номер/,3,'Sako, kad turi naują numerį – dažna „artimojo“ apgaulė'],
+  [/mama|mamyt|teti|mociut|seneli|мама|бабушк/,1,'Kreipiasi kaip artimasis'],
+  [/pervesk|pervest|perved|sumoke|apmoke|mokest|muit|€|\$|\d\s*(eur|euru|eurai|euro|doler|usd)\b|\beur(u|ai|o)?\b|transfer|send money|\bpay\b|payment|перевед|оплат|деньг/,1,'Kalba apie pinigus'],
+  [/policij|banko darbuotoj|teism|antstol|\bvmi\b|sodr|police|bank employee|полици/,1,'Apsimeta įstaiga'],
+  [/kurjer|siunt|\bdpd\b|omniva|lp express|delivery|parcel|посылк/,1,'Siuntinio istorija – dažna apgaulė'],
+  [/sukci|apgavik|scam|fraud|мошен/,1,'Žinutėje minimas sukčiavimas'],
+  [/!!|\?!/,1,'Daug šauktukų – spaudimas emocijomis']];
 
 /* Official numbers, checked against the institutions' own pages and the lrvalstybe.lt directory, 2026-12. */
 const DIR_DATE='2026 m. gruodžio mėn.';
@@ -727,7 +739,7 @@ function renderResult(o){
   if(S.autoSpeak&&pickVoice()) speak(lastSpeech);
 }
 function busy(msg,prog){$('#result').innerHTML=`<div class="busy" role="status"><i></i><span>${esc(msg)}</span></div>${prog!=null?`<div class="bar"><span style="width:${Math.round(prog*100)}%"></span></div>`:''}`}
-function scoreText(t){let score=0;const reasons=[];rules.forEach(([re,w,why])=>{if(re.test(t)){score+=w;reasons.push(why)}});return {score,reasons,lvl:score>=4?3:score>=2?2:0}}
+function scoreText(t){let score=0;const reasons=[];const f=fold(t);rules.forEach(([re,w,why])=>{if(re.test(f)){score+=w;reasons.push(why)}});return {score,reasons,lvl:score>=4?3:score>=2?2:0}}
 const AIV={saugu:0,neaisku:1,itartina:2,sukciai:3};
 let running=false;
 async function run(mode){
